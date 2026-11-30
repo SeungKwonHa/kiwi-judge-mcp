@@ -13,3 +13,16 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm install
       - run: npm test
+  # 실제 Kiwi Office API 로 판결 (저장소 비밀 값 KIWI_API_KEY 가 있을 때)
+  live:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: node --test test/live.test.js
+        env:
+          KIWI_API_KEY: ${{ secrets.KIWI_API_KEY }}

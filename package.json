@@ -18,7 +18,8 @@
   },
   "scripts": {
     "start": "node src/index.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/judge.test.js test/server.test.js",
+    "test:live": "node --test test/live.test.js"
   },
   "keywords": [
     "mcp",

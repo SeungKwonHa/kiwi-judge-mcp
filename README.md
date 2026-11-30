@@ -81,9 +81,13 @@ claude mcp add kiwi-judge -e KIWI_API_KEY=kiwi_sk_… -- npx -y github:SeungKwon
 
 ```bash
 npm install
-npm test        # 판결 요청·결과 글·실제 MCP 클라이언트로 서버 왕복 (가짜 API)
-npm start       # stdio MCP 서버
+npm test                                   # 판결 요청·결과 글·MCP 왕복 (흉내 API — 키 없이)
+KIWI_API_KEY=kiwi_sk_… npm run test:live   # 실제 API 로 합성 견본 서류 두 개를 판결 (결격 → fix, 정상 → pass)
+npm start                                  # stdio MCP 서버
 ```
+
+`test/fixtures/` 의 서류는 합성 견본입니다 (실제 회사·사람 정보 없음). 직접 해 보려면:
+「`test/fixtures/sample-plan.hwpx` 판결해 줘. 회사는 주식회사 키위견본, 대표는 김견본」
 
 이 저장소는 MCP 클라이언트 쪽(파일 읽기·요청·결과 정리)입니다. 판결 엔진과 조건 자료실은 키위 오피스 서버에 있습니다.
 
