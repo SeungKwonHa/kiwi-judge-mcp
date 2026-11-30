@@ -1,0 +1,42 @@
+{
+  "name": "kiwi-judge-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that judges Korean government-grant business plans (HWP/HWPX) before submission — leftover example values, empty cells, budget caps and ratios, table totals, page limits, blind-review leaks — via the Kiwi Office API.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "kiwi-judge-mcp": "src/index.js"
+  },
+  "main": "src/index.js",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "hwp",
+    "hwpx",
+    "hangul",
+    "business-plan",
+    "korea",
+    "claude"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SeungKwonHa/kiwi-judge-mcp.git"
+  },
+  "homepage": "https://kiwioffice.cloud/check",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.0"
+  }
+}
