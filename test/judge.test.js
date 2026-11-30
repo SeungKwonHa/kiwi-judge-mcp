@@ -45,7 +45,7 @@ test("explains a missing or wrong key", async () => {
   const dir = await mkdtemp(join(tmpdir(), "kjm-"));
   await writeFile(join(dir, "plan.hwp"), "x");
   const fetchImpl = async () => new Response("{}", { status: 401 });
-  await assert.rejects(judge({ files: [join(dir, "plan.hwp")] }, { env: { KIWI_API_KEY: "bad" }, fetchImpl }), /개발자 API/);
+  await assert.rejects(judge({ files: [join(dir, "plan.hwp")] }, { env: { KIWI_API_KEY: "bad" }, fetchImpl }), /developers\/keys/);
 });
 
 test("formats the verdict with reasons, basis and the checklist", () => {
