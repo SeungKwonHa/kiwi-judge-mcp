@@ -48,7 +48,7 @@ function config(env) {
 
 async function readError(res) {
   const body = await res.json().catch(() => null);
-  if (res.status === 401) return "API 키가 없거나 맞지 않습니다. https://kiwioffice.cloud/settings › 개발자 API 에서 키를 만들어 KIWI_API_KEY 로 넣어 주세요.";
+  if (res.status === 401) return "API 키가 없거나 맞지 않습니다. https://kiwioffice.cloud/developers/keys 에서 키를 만들어 KIWI_API_KEY 로 넣어 주세요.";
   if (res.status === 429) return "요청이 너무 많습니다. 잠시 뒤 다시 시도해 주세요.";
   return body?.message || body?.error || `서버 오류 (HTTP ${res.status})`;
 }
@@ -56,7 +56,7 @@ async function readError(res) {
 /** 판결 요청 → { verdict, report } */
 export async function judge({ files, programId, companyName, representativeName }, { env = process.env, fetchImpl = fetch, cwd } = {}) {
   const { apiUrl, apiKey } = config(env);
-  if (!apiKey) throw new JudgeError("KIWI_API_KEY 가 없습니다. https://kiwioffice.cloud/settings › 개발자 API 에서 키를 만들어 MCP 설정의 env 에 넣어 주세요.");
+  if (!apiKey) throw new JudgeError("KIWI_API_KEY 가 없습니다. https://kiwioffice.cloud/developers/keys 에서 키를 만들어 MCP 설정의 env 에 넣어 주세요.");
   const read = await readPlanFiles(files, cwd);
   const form = new FormData();
   for (const f of read) form.append("files", new Blob([f.bytes]), f.name);

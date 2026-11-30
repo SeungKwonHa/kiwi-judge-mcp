@@ -30,7 +30,7 @@ Claude Desktop · Claude Code · Cursor 같은 AI 에 연결하면, 내 PC의 �
 
 ## 설치
 
-1. [키위 오피스](https://kiwioffice.cloud) 가입 → **설정 › 개발자 API** 에서 API 키(`kiwi_sk_…`)를 만듭니다.
+1. [키위 오피스](https://kiwioffice.cloud) 가입 → **[API 키 콘솔](https://kiwioffice.cloud/developers/keys)** 에서 키(`kiwi_sk_…`)를 만듭니다. 판결만 쓰면 「읽기 전용」 권한으로 충분합니다. 전체 문서: <https://kiwioffice.cloud/developers>
 2. AI 에 연결합니다 (Node.js 20 이상).
 
 **Claude Desktop** — `claude_desktop_config.json`
@@ -74,7 +74,7 @@ claude mcp add kiwi-judge -e KIWI_API_KEY=kiwi_sk_… -- npx -y github:SeungKwon
 
 | 이름 | 기본 | 설명 |
 |---|---|---|
-| `KIWI_API_KEY` | (필수) | 설정 › 개발자 API 에서 만든 키 |
+| `KIWI_API_KEY` | (필수) | [API 키 콘솔](https://kiwioffice.cloud/developers/keys)에서 만든 키 |
 | `KIWI_API_URL` | `https://kiwioffice.cloud` | 자체 설치(사내망) 서버 주소 |
 
 ## 개발
@@ -100,6 +100,6 @@ Connect it to Claude Desktop, Claude Code or Cursor, point your AI at a local Ha
 
 It checks the formal disqualifiers that sink applications before anyone reads them: leftover example values (`OO`, `00백만원`), empty required cells, government-funding caps and ratios, table totals, page limits (excluding the contents page when the form says so), blind-review leaks (names, schools, birth years, gender/military service, employers), resident numbers, leftover guidance text and contents pages. It does **not** score the content.
 
-Files are sent to the Kiwi Office API (`POST /api/v1/check`) only for the judgment and are not stored; no AI model is used for the verdict. Get an API key at <https://kiwioffice.cloud> › Settings › Developer API, then add the server with `npx -y github:SeungKwonHa/kiwi-judge-mcp` and `KIWI_API_KEY` as shown above.
+Files are sent to the Kiwi Office API (`POST /api/v1/check`) only for the judgment and are not stored; no AI model is used for the verdict. Get an API key at <https://kiwioffice.cloud/developers/keys> (docs: <https://kiwioffice.cloud/developers>), then add the server with `npx -y github:SeungKwonHa/kiwi-judge-mcp` and `KIWI_API_KEY` as shown above.
 
 License: MIT
