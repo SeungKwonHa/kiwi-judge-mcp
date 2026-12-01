@@ -1,0 +1,59 @@
+{
+  "manifest_version": "0.3",
+  "name": "kiwi-judge",
+  "display_name": "키위 사업계획서 판결",
+  "version": "0.2.0",
+  "description": "정부지원사업 사업계획서(한글 HWP·HWPX)를 제출 전에 판결합니다 — 남은 예시 값, 빈칸, 사업비 상한·비율, 표 합계, 분량, 블라인드.",
+  "long_description": "내 PC의 한글 사업계획서 경로를 알려 주면 Claude 가 키위 오피스 판결 API 로 보내 **제출 가능 / 확인 필요 / 고쳐야 함** 판결과 고칠 곳, 공식 양식·공고문 근거 문장을 받아 옵니다.\n\n- 형식 결격만 판단합니다 (내용 점수는 판단하지 않음)\n- 초기창업패키지·예비창업패키지·딥테크창업사관학교 등 19개 지원사업의 공식 조건으로 점검\n- 파일은 판결하는 동안만 서버로 가고 저장되지 않습니다\n\nAPI 키는 https://kiwioffice.cloud/developers/keys 에서 만듭니다 (판결만 쓰면 「읽기 전용」).",
+  "author": {
+    "name": "Kiwi Office (MANU AI)",
+    "url": "https://kiwioffice.cloud"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SeungKwonHa/kiwi-judge-mcp.git"
+  },
+  "homepage": "https://kiwioffice.cloud/developers",
+  "documentation": "https://kiwioffice.cloud/developers#mcp-judge",
+  "support": "https://github.com/SeungKwonHa/kiwi-judge-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "src/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/src/index.js"],
+      "env": {
+        "KIWI_API_KEY": "${user_config.api_key}",
+        "KIWI_API_URL": "${user_config.api_url}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "judge_business_plan", "description": "한글 사업계획서(.hwp·.hwpx, 예산서 .xlsx)를 제출 전에 판결" },
+    { "name": "list_programs", "description": "판결할 수 있는 지원사업 목록" }
+  ],
+  "keywords": ["hwp", "hwpx", "hangul", "business-plan", "korea", "grant"],
+  "license": "MIT",
+  "privacy_policies": ["https://kiwioffice.cloud/legal/privacy"],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "node": ">=20.0.0" }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "키위 오피스 API 키",
+      "description": "https://kiwioffice.cloud/developers/keys 에서 만든 키 (kiwi_sk_…). 판결만 쓰면 「읽기 전용」이면 됩니다.",
+      "sensitive": true,
+      "required": true
+    },
+    "api_url": {
+      "type": "string",
+      "title": "서버 주소",
+      "description": "보통은 그대로 두세요. 자체 설치(사내망) 서버를 쓸 때만 바꿉니다.",
+      "default": "https://kiwioffice.cloud",
+      "required": false
+    }
+  }
+}

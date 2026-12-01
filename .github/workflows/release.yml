@@ -1,0 +1,25 @@
+name: release
+# v* 태그를 올리면 Claude Desktop 확장(.mcpb)을 만들어 GitHub 릴리스에 붙인다
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  mcpb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --omit=dev
+      - run: npx -y @anthropic-ai/mcpb validate manifest.json
+      - run: npx -y @anthropic-ai/mcpb pack . kiwi-judge.mcpb
+      - name: GitHub 릴리스
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" kiwi-judge.mcpb \
+            --title "kiwi-judge $GITHUB_REF_NAME" \
+            --notes "Claude Desktop 확장: kiwi-judge.mcpb 를 내려받아 더블클릭하면 설치됩니다 (API 키는 설치 창에서 입력). Claude Code: /plugin marketplace add SeungKwonHa/kiwi-judge-mcp → /plugin install kiwi-judge@kiwi-office"

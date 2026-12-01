@@ -63,7 +63,7 @@ export async function judge({ files, programId, companyName, representativeName 
   if (programId) form.append("program", programId);
   if (companyName) form.append("company", companyName);
   if (representativeName) form.append("person", representativeName);
-  const res = await fetchImpl(`${apiUrl}/api/v1/check`, { method: "POST", headers: { authorization: `Bearer ${apiKey}`, "user-agent": "kiwi-judge-mcp/0.1" }, body: form });
+  const res = await fetchImpl(`${apiUrl}/api/v1/check`, { method: "POST", headers: { authorization: `Bearer ${apiKey}`, "user-agent": "kiwi-judge-mcp/0.2" }, body: form });
   if (!res.ok) throw new JudgeError(await readError(res));
   return res.json();
 }
@@ -71,7 +71,7 @@ export async function judge({ files, programId, companyName, representativeName 
 /** 판결에 쓰는 지원사업 목록 (공식 양식·공고문에서 뽑은 조건이 있는 사업) */
 export async function listPrograms({ env = process.env, fetchImpl = fetch } = {}) {
   const { apiUrl } = config(env);
-  const res = await fetchImpl(`${apiUrl}/api/v1/check`, { headers: { "user-agent": "kiwi-judge-mcp/0.1" } });
+  const res = await fetchImpl(`${apiUrl}/api/v1/check`, { headers: { "user-agent": "kiwi-judge-mcp/0.2" } });
   if (!res.ok) throw new JudgeError(await readError(res));
   return (await res.json()).programs ?? [];
 }

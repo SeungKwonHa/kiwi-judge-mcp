@@ -1,0 +1,54 @@
+{
+  "name": "kiwi-judge",
+  "displayName": "키위 사업계획서 판결",
+  "version": "0.2.0",
+  "description": "정부지원사업 사업계획서(한글 HWP·HWPX)를 제출 전에 판결 — 남은 예시 값, 빈칸, 사업비 상한·비율, 표 합계, 분량, 블라인드 (키위 오피스 API)",
+  "author": {
+    "name": "Kiwi Office (MANU AI)",
+    "url": "https://kiwioffice.cloud"
+  },
+  "homepage": "https://kiwioffice.cloud/developers",
+  "repository": "https://github.com/SeungKwonHa/kiwi-judge-mcp",
+  "license": "MIT",
+  "keywords": [
+    "hwp",
+    "hwpx",
+    "hangul",
+    "business-plan",
+    "korea",
+    "grant"
+  ],
+  "icon": "./icon.png",
+  "documentationUrl": "https://kiwioffice.cloud/developers",
+  "supportUrl": "https://github.com/SeungKwonHa/kiwi-judge-mcp/issues",
+  "privacyPolicyUrl": "https://kiwioffice.cloud/legal/privacy",
+  "termsOfServiceUrl": "https://kiwioffice.cloud/legal/terms",
+  "mcpServers": {
+    "kiwi-judge": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:SeungKwonHa/kiwi-judge-mcp"
+      ],
+      "env": {
+        "KIWI_API_KEY": "${user_config.api_key}",
+        "KIWI_API_URL": "${user_config.api_url}"
+      }
+    }
+  },
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "키위 오피스 API 키",
+      "description": "https://kiwioffice.cloud/developers/keys 에서 만든 키 (kiwi_sk_…). 판결만 쓰면 「읽기 전용」이면 됩니다.",
+      "required": true,
+      "sensitive": true
+    },
+    "api_url": {
+      "type": "string",
+      "title": "서버 주소",
+      "description": "보통은 그대로 두세요. 자체 설치(사내망) 서버를 쓸 때만 바꿉니다.",
+      "default": "https://kiwioffice.cloud"
+    }
+  }
+}

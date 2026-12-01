@@ -1,0 +1,12 @@
+{
+  "name": "kiwi-office",
+  "owner": { "name": "Kiwi Office (MANU AI)", "url": "https://kiwioffice.cloud" },
+  "description": "키위 오피스 — 한글(HWP·HWPX) 정부지원사업 서류 도구",
+  "plugins": [
+    {
+      "name": "kiwi-judge",
+      "source": "./",
+      "description": "정부지원사업 사업계획서(한글 HWP·HWPX)를 제출 전에 판결"
+    }
+  ]
+}

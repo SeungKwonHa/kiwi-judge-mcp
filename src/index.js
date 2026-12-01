@@ -10,7 +10,7 @@ import { formatVerdict, judge, JudgeError, listPrograms } from "./judge.js";
  */
 
 const server = new McpServer(
-  { name: "kiwi-judge", version: "0.1.0" },
+  { name: "kiwi-judge", version: "0.2.0" },
   {
     instructions:
       "정부지원사업 사업계획서·신청서(한글 HWP·HWPX)를 제출 전에 판결한다. 사용자가 파일 경로를 주면 judge_business_plan 을 부르고, " +

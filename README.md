@@ -30,10 +30,24 @@ Claude Desktop · Claude Code · Cursor 같은 AI 에 연결하면, 내 PC의 �
 
 ## 설치
 
-1. [키위 오피스](https://kiwioffice.cloud) 가입 → **[API 키 콘솔](https://kiwioffice.cloud/developers/keys)** 에서 키(`kiwi_sk_…`)를 만듭니다. 판결만 쓰면 「읽기 전용」 권한으로 충분합니다. 전체 문서: <https://kiwioffice.cloud/developers>
-2. AI 에 연결합니다 (Node.js 20 이상).
+먼저 [API 키 콘솔](https://kiwioffice.cloud/developers/keys)에서 키(`kiwi_sk_…`)를 만듭니다. 판결만 쓰면 「읽기 전용」 권한으로 충분합니다. 전체 문서: <https://kiwioffice.cloud/developers>
 
-**Claude Desktop** — `claude_desktop_config.json`
+### Claude Desktop — 확장 (클릭 한 번, 추천)
+
+1. [최신 릴리스](https://github.com/SeungKwonHa/kiwi-judge-mcp/releases/latest)에서 **`kiwi-judge.mcpb`** 를 내려받습니다.
+2. 파일을 더블클릭하거나 Claude Desktop **설정 → 확장 프로그램** 창에 끌어다 놓습니다.
+3. 설치 창에 API 키를 넣고 **설치** — 끝. (Node.js 설치·설정 파일 편집이 필요 없습니다. 키는 운영체제 키체인에 저장됩니다.)
+
+### Claude Code — 플러그인
+
+```
+/plugin marketplace add SeungKwonHa/kiwi-judge-mcp
+/plugin install kiwi-judge@kiwi-office
+```
+
+설치할 때 API 키를 묻습니다 (가려서 입력, 키체인에 저장). 판결 방법을 Claude 에게 알려 주는 스킬 `judge-business-plan` 이 함께 들어 있어, 「이 사업계획서 제출해도 돼?」처럼 말해도 판결 도구를 씁니다. Node.js 20 이상이 필요합니다.
+
+### 그 밖의 MCP 클라이언트 (Cursor 등) — 설정 파일
 
 ```json
 {
@@ -47,15 +61,9 @@ Claude Desktop · Claude Code · Cursor 같은 AI 에 연결하면, 내 PC의 �
 }
 ```
 
-**Claude Code**
+### 쓰기
 
-```bash
-claude mcp add kiwi-judge -e KIWI_API_KEY=kiwi_sk_… -- npx -y github:SeungKwonHa/kiwi-judge-mcp
-```
-
-**Cursor** — `.cursor/mcp.json` 에 Claude Desktop 과 같은 내용.
-
-3. AI 에게 말합니다: 「`~/Documents/사업계획서.hwp` 제출 전에 판결해 줘. 회사는 ○○, 대표는 ○○○」
+AI 에게 말합니다: 「`~/Documents/사업계획서.hwp` 제출 전에 판결해 줘. 회사는 ○○, 대표는 ○○○」 — 예산서 엑셀을 함께 알려 주면 파일끼리 숫자도 맞춰 봅니다.
 
 ## 도구
 
@@ -84,6 +92,8 @@ npm install
 npm test                                   # 판결 요청·결과 글·MCP 왕복 (흉내 API — 키 없이)
 KIWI_API_KEY=kiwi_sk_… npm run test:live   # 실제 API 로 합성 견본 서류 두 개를 판결 (결격 → fix, 정상 → pass)
 npm start                                  # stdio MCP 서버
+npx @anthropic-ai/mcpb pack . kiwi-judge.mcpb   # Claude Desktop 확장 만들기 (v* 태그를 올리면 릴리스에 자동으로 붙습니다)
+claude plugin validate .                   # Claude Code 플러그인 검사
 ```
 
 `test/fixtures/` 의 서류는 합성 견본입니다 (실제 회사·사람 정보 없음). 직접 해 보려면:

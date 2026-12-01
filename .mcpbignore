@@ -1,0 +1,7 @@
+test/
+.github/
+.claude-plugin/
+skills/
+commands/
+*.mcpb
+.git/
